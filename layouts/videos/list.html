@@ -1,0 +1,26 @@
+{{ define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  {{- with site.Params.social.youtube }}
+  <p class="actions"><a class="button" href="{{ . }}" rel="noopener">Visit my YouTube channel</a></p>
+  {{- end }}
+</header>
+
+{{- /*
+  Videos come from data/videos.yaml. Each entry needs a YouTube video id;
+  the thumbnail is loaded from YouTube's image server and the card links to the video,
+  so no YouTube player or tracking script runs until someone clicks.
+*/}}
+<div class="card-grid">
+  {{- range hugo.Data.videos }}
+  {{- $card := dict
+      "title" .title
+      "description" .description
+      "label" .label
+      "url" (printf "https://www.youtube.com/watch?v=%s" .id)
+      "image" (printf "https://i.ytimg.com/vi/%s/hqdefault.jpg" .id) }}
+  {{ partial "card.html" $card }}
+  {{- end }}
+</div>
+{{ end }}

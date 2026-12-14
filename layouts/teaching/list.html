@@ -1,0 +1,19 @@
+{{ define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+</header>
+
+<div class="card-grid">
+  {{- range .Pages.ByWeight }}
+  <a class="card" href="{{ .RelPermalink }}">
+    <div class="card-art" aria-hidden="true">{{ .Params.emoji | default "📘" }}</div>
+    <div class="card-body">
+      {{- with .Params.code }}<span class="card-label">{{ . }}</span>{{ end }}
+      <h3>{{ .Title }}</h3>
+      {{- with .Description }}<p>{{ . }}</p>{{ end }}
+    </div>
+  </a>
+  {{- end }}
+</div>
+{{ end }}

@@ -1,0 +1,11 @@
+{{ define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+</header>
+
+{{- /* Cards come from data/projects.yaml, so adding a project never requires touching HTML. */}}
+<div class="card-grid">
+  {{- range hugo.Data.projects }}{{ partial "card.html" . }}{{ end }}
+</div>
+{{ end }}

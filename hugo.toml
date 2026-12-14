@@ -1,0 +1,70 @@
+baseURL = "https://linocoria.com/"
+locale = "en-ca"
+title = "Lino Coria"
+timeZone = "America/Vancouver"
+enableRobotsTXT = true
+
+[pagination]
+  pagerSize = 10
+
+[taxonomies]
+  tag = "tags"
+
+[params]
+  description = "Lino Coria — teaching professor, computer vision person, blogger, and occasional cartoonist."
+  tagline = "I teach computer science and AI, build educational games, and write about learning, technology, and whatever else catches my eye."
+  author = "Lino Coria"
+
+  # Social links: leave a value empty ("") to hide it.
+  [params.social]
+    linkedin = "https://www.linkedin.com/in/linocoria"
+    youtube = ""   # TODO: your YouTube channel URL
+    github = ""    # TODO: your GitHub profile URL
+    northeastern = "https://lcoria.sites.northeastern.edu"
+
+  # Blog comments via giscus (https://giscus.app). Fill in the values giscus
+  # generates for your repository, then set enabled = true.
+  # Keys are lowercase on purpose: Hugo lowercases parameter keys.
+  [params.giscus]
+    enabled = false
+    repo = ""          # e.g. "your-username/linocoria.com"
+    repo_id = ""
+    category = "Comments"
+    category_id = ""
+
+[menus]
+  [[menus.main]]
+    name = "About"
+    pageRef = "/about"
+    weight = 10
+  [[menus.main]]
+    name = "Teaching"
+    pageRef = "/teaching"
+    weight = 20
+  [[menus.main]]
+    name = "Blog"
+    pageRef = "/blog"
+    weight = 30
+  [[menus.main]]
+    name = "Comics"
+    pageRef = "/comics"
+    weight = 40
+  [[menus.main]]
+    name = "Projects"
+    pageRef = "/projects"
+    weight = 50
+  [[menus.main]]
+    name = "Videos"
+    pageRef = "/videos"
+    weight = 60
+
+[markup]
+  [markup.highlight]
+    style = "github-dark"
+    noClasses = true
+  [markup.goldmark.renderer]
+    unsafe = false
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]

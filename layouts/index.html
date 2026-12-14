@@ -1,0 +1,57 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Hi, I'm</p>
+    <h1>{{ site.Params.author }}</h1>
+    <p class="lead">{{ site.Params.tagline }}</p>
+    {{ .Content }}
+    <p class="actions">
+      <a class="button" href="{{ "about/" | relURL }}">More about me</a>
+      <a class="button button-ghost" href="{{ "blog/" | relURL }}">Read the blog</a>
+    </p>
+  </div>
+  {{ partial "headshot.html" . }}
+</section>
+
+{{- $posts := where site.RegularPages "Section" "blog" }}
+{{- with first 3 $posts }}
+<section class="home-section">
+  <div class="section-head">
+    <h2>Latest posts</h2>
+    <a href="{{ "blog/" | relURL }}">All posts →</a>
+  </div>
+  <ul class="post-list">
+    {{- range . }}{{ partial "post-item.html" . }}{{ end }}
+  </ul>
+</section>
+{{- end }}
+
+{{- $comics := where site.RegularPages "Section" "comics" }}
+{{- range first 1 $comics }}
+{{- $comic := . }}
+<section class="home-section">
+  <div class="section-head">
+    <h2>Latest comic</h2>
+    <a href="{{ "comics/" | relURL }}">All comics →</a>
+  </div>
+  <a class="comic-teaser comic-teaser-wide" href="{{ .RelPermalink }}">
+    {{- with .Resources.GetMatch "strip*" }}
+    <img src="{{ .RelPermalink }}" alt="{{ $comic.Params.alt | default $comic.Title }}" loading="lazy">
+    {{- end }}
+    <span>{{ .Title }}</span>
+  </a>
+</section>
+{{- end }}
+
+{{- with where hugo.Data.projects "featured" true }}
+<section class="home-section">
+  <div class="section-head">
+    <h2>Things I've made</h2>
+    <a href="{{ "projects/" | relURL }}">All projects →</a>
+  </div>
+  <div class="card-grid">
+    {{- range . }}{{ partial "card.html" . }}{{ end }}
+  </div>
+</section>
+{{- end }}
+{{ end }}

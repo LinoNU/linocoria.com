@@ -1,0 +1,31 @@
+{{ define "main" }}
+<article class="comic">
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p>
+  </header>
+
+  {{- with .Resources.GetMatch "strip*" }}
+  <figure class="comic-figure">
+    <img src="{{ .RelPermalink }}" alt="{{ $.Params.alt | default $.Title }}">
+  </figure>
+  {{- end }}
+
+  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+
+  {{- /* Work out the newer and older neighbours explicitly by date, so the labels are always right. */}}
+  {{- $comics := (where site.RegularPages "Section" "comics").ByDate }}
+  {{- $newer := false }}
+  {{- $older := false }}
+  {{- range slice ($comics.Next .) ($comics.Prev .) }}
+    {{- with . }}
+      {{- if .Date.After $.Date }}{{ $newer = . }}{{ else }}{{ $older = . }}{{ end }}
+    {{- end }}
+  {{- end }}
+  <nav class="pager" aria-label="More comics">
+    {{- with $older }}<a href="{{ .RelPermalink }}">← Previous</a>{{ else }}<span></span>{{ end }}
+    <a href="{{ "comics/" | relURL }}">All comics</a>
+    {{- with $newer }}<a href="{{ .RelPermalink }}">Next →</a>{{ else }}<span></span>{{ end }}
+  </nav>
+</article>
+{{ end }}

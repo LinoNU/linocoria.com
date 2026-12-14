@@ -1,0 +1,6 @@
+{{- /* Shows static/images/headshot.jpg if present, otherwise a monogram placeholder. */ -}}
+{{- if fileExists "static/images/headshot.jpg" }}
+<img class="headshot" src="{{ "images/headshot.jpg" | relURL }}" alt="Portrait of {{ site.Params.author }}" width="320" height="320">
+{{- else }}
+<div class="headshot headshot-placeholder" aria-hidden="true">LC</div>
+{{- end }}

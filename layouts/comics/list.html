@@ -1,0 +1,21 @@
+{{ define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+</header>
+
+<ul class="comic-grid">
+  {{- range .Pages }}
+  {{- $comic := . }}
+  <li>
+    <a class="comic-teaser" href="{{ .RelPermalink }}">
+      {{- with .Resources.GetMatch "strip*" }}
+      <img src="{{ .RelPermalink }}" alt="{{ $comic.Params.alt | default $comic.Title }}" loading="lazy">
+      {{- end }}
+      <span>{{ .Title }}</span>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+    </a>
+  </li>
+  {{- end }}
+</ul>
+{{ end }}

@@ -1,0 +1,24 @@
+# Each entry becomes a card on /projects/ (and on the home page if featured: true).
+#
+# Fields:
+#   title        (required)
+#   url          (required) full URL, or a path on this site like "/blog/my-tutorial/"
+#   description  one or two sentences
+#   label        small tag above the title, e.g. "Game", "Tutorial", "Guide"
+#   image        optional, path under static/, e.g. "images/projects/games.png" (16:9 works best)
+#   emoji        shown when there is no image
+#   featured     true to also show on the home page
+
+- title: "Educational Games"
+  url: "https://games.linocoria.com"
+  description: "Free browser games that make learning fun for kids."
+  label: "Games"
+  emoji: "🎮"
+  featured: true
+
+# - title: "My first tutorial"
+#   url: "/blog/my-first-tutorial/"
+#   description: "A step-by-step introduction to ..."
+#   label: "Tutorial"
+#   emoji: "🛠️"
+#   featured: true

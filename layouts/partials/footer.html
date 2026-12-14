@@ -1,0 +1,14 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <ul class="social">
+      {{- with site.Params.social }}
+      {{- with .linkedin }}<li><a href="{{ . }}" rel="noopener">LinkedIn</a></li>{{ end }}
+      {{- with .youtube }}<li><a href="{{ . }}" rel="noopener">YouTube</a></li>{{ end }}
+      {{- with .github }}<li><a href="{{ . }}" rel="noopener">GitHub</a></li>{{ end }}
+      {{- with .northeastern }}<li><a href="{{ . }}" rel="noopener">Northeastern</a></li>{{ end }}
+      {{- end }}
+      <li><a href="{{ "index.xml" | relURL }}">RSS</a></li>
+    </ul>
+    <p class="fineprint">© {{ now.Year }} {{ site.Params.author }} · Built with Hugo, hosted on GitHub Pages.</p>
+  </div>
+</footer>

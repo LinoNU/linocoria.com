@@ -1,0 +1,30 @@
+{{ define "main" }}
+<article class="article">
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{- if eq .Section "blog" }}
+    <p class="meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      · {{ .ReadingTime }} min read
+    </p>
+    {{- end }}
+    {{- with .Params.tags }}
+    <ul class="tags" aria-label="Tags">
+      {{- range . }}<li><a href="{{ printf "tags/%s/" (urlize .) | relURL }}">#{{ . }}</a></li>{{ end }}
+    </ul>
+    {{- end }}
+  </header>
+
+  <div class="prose">
+    {{ .Content }}
+  </div>
+
+  {{- with .Params.syllabus }}
+  <p class="actions"><a class="button" href="{{ . | relURL }}">Download the syllabus (PDF)</a></p>
+  {{- end }}
+
+  {{- if eq .Section "blog" }}
+  {{ partial "comments.html" . }}
+  {{- end }}
+</article>
+{{ end }}

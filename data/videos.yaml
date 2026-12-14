@@ -1,0 +1,10 @@
+# Each entry becomes a card on /videos/ with the YouTube thumbnail.
+# The id is the part after "v=" in a YouTube URL:
+#   https://www.youtube.com/watch?v=VIDEO_ID  ->  id: "VIDEO_ID"
+#
+# Uncomment and copy the block below for each video.
+
+# - id: "VIDEO_ID"
+#   title: "Video title"
+#   description: "One sentence about the video."
+#   label: "Talk"

@@ -1,0 +1,14 @@
+{{- /* Renders one entry from data/projects.yaml or data/videos.yaml as a link card. */ -}}
+{{- $external := hasPrefix .url "http" }}
+<a class="card" href="{{ .url }}"{{ if $external }} rel="noopener"{{ end }}>
+  {{- with .image }}
+  <img class="card-image" src="{{ . | relURL }}" alt="" loading="lazy">
+  {{- else }}
+  <div class="card-art" aria-hidden="true">{{ .emoji | default "✦" }}</div>
+  {{- end }}
+  <div class="card-body">
+    {{- with .label }}<span class="card-label">{{ . }}</span>{{ end }}
+    <h3>{{ .title }}</h3>
+    {{- with .description }}<p>{{ . }}</p>{{ end }}
+  </div>
+</a>
