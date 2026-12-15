@@ -23,6 +23,13 @@
   emoji: "🎙️"
   featured: true
 
+- title: "The Eras Tour of Computer Vision"
+  url: "https://linonu.github.io/eras-tour-workshop/"
+  description: "A two-hour, hands-on workshop: run rule-based methods, neural networks and vision-language models on the same photos, and see where each one shines or fails. No background needed, just a browser."
+  label: "Workshop"
+  emoji: "👓"
+  featured: false
+
 # - title: "My first tutorial"
 #   url: "/blog/my-first-tutorial/"
 #   description: "A step-by-step introduction to ..."
