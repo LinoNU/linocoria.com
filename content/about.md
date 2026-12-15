@@ -19,7 +19,7 @@ My background is in image processing and computer vision: digital watermarking, 
 
 ## Outside the classroom
 
-I've been a trustee of the Port Moody Public Library since January 2025, and I've mentored newcomer professionals with IEC-BC for about ten years.
+I've been a trustee of the [Port Moody Public Library](https://portmoodylibrary.ca) since January 2025, and I've mentored newcomer professionals with [IEC-BC](https://iecbc.ca/mentorconnect/) for about ten years.
 
 <!-- TODO: add a sentence or two that's just for fun: hobbies, coffee, what you're reading. -->
 
