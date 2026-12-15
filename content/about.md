@@ -3,7 +3,7 @@ title: "About me"
 description: "Background, research interests, and life outside the classroom."
 ---
 
-I'm a **Teaching Professor at Northeastern University's Khoury College of Computer Sciences**, based at the Vancouver campus. I'm also the **Director of the Master's in Artificial Intelligence (MSAI) program** across the Northeastern network. I teach graduate courses in computer science and AI.
+I'm a **Teaching Professor at Northeastern University's Khoury College of Computer Sciences**, based at the Vancouver campus, and I've been at Northeastern since 2021. I'm also the **Director of the Master's in Artificial Intelligence (MSAI) program** across the Northeastern network. I teach graduate courses in computer science and AI.
 
 ## How I got here
 
@@ -11,7 +11,7 @@ I'm a **Teaching Professor at Northeastern University's Khoury College of Comput
 - **Master's in Electrical Engineering**, McMaster University (1998)
 - **Bachelor's in Electronics Engineering**, Instituto Tecnológico de Morelia (1996)
 
-Before Northeastern, I spent a decade as a professor at ITESO in Guadalajara, and I've also taught at UBC, Langara College, and CINVESTAV. In between, I spent nearly a decade as a research engineer working on computer vision and machine learning at startups in Vancouver.
+Before Northeastern, I spent a decade as a professor at ITESO in Guadalajara (1999–2009), and I've also taught at UBC, Langara College, and CINVESTAV. In between, I spent nearly a decade as a research engineer working on computer vision and machine learning at startups in Vancouver.
 
 ## Research interests
 
