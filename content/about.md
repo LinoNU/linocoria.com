@@ -50,3 +50,5 @@ I've been a trustee of the [Port Moody Public Library](https://portmoodylibrary.
 ## Get in touch
 
 The best way to reach me is through [LinkedIn](https://www.linkedin.com/in/linocoria). If you're a Northeastern student, please use my university email.
+
+You can also follow me on [Instagram](https://www.instagram.com/lino.coria/) and [Threads](https://www.threads.com/@lino.coria).

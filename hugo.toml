@@ -21,6 +21,8 @@ enableRobotsTXT = true
     youtube = ""   # TODO: your YouTube channel URL
     github = ""    # TODO: your GitHub profile URL
     northeastern = "https://lcoria.sites.northeastern.edu"
+    instagram = "https://www.instagram.com/lino.coria/"
+    threads = "https://www.threads.com/@lino.coria"
 
   # Blog comments via giscus (https://giscus.app). Fill in the values giscus
   # generates for your repository, then set enabled = true.

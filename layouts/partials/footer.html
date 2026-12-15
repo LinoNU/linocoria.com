@@ -3,6 +3,8 @@
     <ul class="social">
       {{- with site.Params.social }}
       {{- with .linkedin }}<li><a href="{{ . }}" rel="noopener">LinkedIn</a></li>{{ end }}
+      {{- with .instagram }}<li><a href="{{ . }}" rel="noopener">Instagram</a></li>{{ end }}
+      {{- with .threads }}<li><a href="{{ . }}" rel="noopener">Threads</a></li>{{ end }}
       {{- with .youtube }}<li><a href="{{ . }}" rel="noopener">YouTube</a></li>{{ end }}
       {{- with .github }}<li><a href="{{ . }}" rel="noopener">GitHub</a></li>{{ end }}
       {{- with .northeastern }}<li><a href="{{ . }}" rel="noopener">Northeastern</a></li>{{ end }}
