@@ -8,10 +8,10 @@ I'm a **Teaching Professor at Northeastern University's Khoury College of Comput
 ## How I got here
 
 - **PhD in Electrical Engineering**, University of British Columbia (2008)
-- **Master's in Electrical Engineering**, McMaster University
-- **Bachelor's in Electronics Engineering**, Instituto Tecnológico de Morelia
+- **Master's in Electrical Engineering**, McMaster University (1998)
+- **Bachelor's in Electronics Engineering**, Instituto Tecnológico de Morelia (1996)
 
-Before Northeastern, I spent more than six years as a professor at ITESO in Guadalajara, and I've also taught at UBC, Langara College, and CINVESTAV. In between, I spent nearly a decade as a research engineer working on computer vision and machine learning at startups in Vancouver.
+Before Northeastern, I spent a decade as a professor at ITESO in Guadalajara, and I've also taught at UBC, Langara College, and CINVESTAV. In between, I spent nearly a decade as a research engineer working on computer vision and machine learning at startups in Vancouver.
 
 ## Research interests
 

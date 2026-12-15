@@ -16,6 +16,13 @@
   emoji: "🎮"
   featured: true
 
+- title: "Building Your Voice"
+  url: "https://create.linocoria.com"
+  description: "A practical guide to building a media presence as a computing educator: find your niche, choose your platform, set up your gear, and create sustainably."
+  label: "Guide"
+  emoji: "🎙️"
+  featured: true
+
 # - title: "My first tutorial"
 #   url: "/blog/my-first-tutorial/"
 #   description: "A step-by-step introduction to ..."
