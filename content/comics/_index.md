@@ -1,6 +1,6 @@
 ---
 title: "Comics"
-description: "A comic strip about teaching, coding, and everyday life."
+description: "Teaching, Tech and Tacos: a comic strip about teaching, technology, and everyday life."
 ---
 
-A comic strip about teaching, coding, and everyday life. New strips appear whenever inspiration (and free time) strikes.
+**Teaching, Tech and Tacos** is my comic strip about teaching, technology, and everyday life. New strips appear whenever inspiration (and free time) strikes.
