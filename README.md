@@ -55,6 +55,7 @@ The `games.linocoria.com` subdomain gets the same treatment later from its own r
 | Add a course | Copy `content/teaching/cs-5130.md`; put the syllabus PDF in `static/syllabi/` |
 | Add a project link | Add an entry to `data/projects.yaml` |
 | Add a video | Add an entry to `data/videos.yaml` |
+| Add a press mention | Add an entry to `data/press.yaml` |
 | Change my photo | Save it as `static/images/headshot.jpg` (square, at least 640×640) |
 | Edit from a browser | Press `.` on the repo page on GitHub to open the web editor |
 

@@ -59,6 +59,10 @@ enableRobotsTXT = true
     name = "Videos"
     pageRef = "/videos"
     weight = 60
+  [[menus.main]]
+    name = "Press"
+    pageRef = "/press"
+    weight = 70
 
 [markup]
   [markup.highlight]

@@ -1,0 +1,44 @@
+# Press: interviews and articles where I'm featured.
+# Newest first. Cards show month and year only.
+
+- title: "Dr. Lino Coria Mendoza (Northeastern Vancouver) on Thinking Critically and Collaborative Work When Studying AI"
+  outlet: "Mastersportal (Studyportals)"
+  url: "https://www.mastersportal.com/articles/3697/interview-dr-lino-coria-mendoza-northeastern-vancouver-importance-of-critical-thinking-in-age-of-artificial-intellicence.html"
+  date: 2026-11-01
+  description: "A long-form interview on moving from industry to teaching, why AI students still need to be strong programmers, and how to choose a graduate program."
+  label: "Interview"
+
+- title: "Northeastern innovation on display as Vancouver hosts computing education conference"
+  outlet: "Khoury College of Computer Sciences"
+  url: "https://www.khoury.northeastern.edu/northeastern-innovation-on-display-as-vancouver-hosts-computing-education-conference/"
+  date: 2026-06-25
+  description: "Coverage of WCCCE 2026 at Northeastern's Vancouver campus, including my work on the program committee, a blizzard talk on essential skills, and a workshop on creating social media content."
+  label: "Article"
+
+- title: "Shaping AI Futures at Northeastern University in Vancouver"
+  outlet: "Northeastern University Vancouver"
+  url: "https://vancouver.northeastern.edu/lino-coria-mendoza-ai-education-vancouver/"
+  date: 2026-06-03
+  description: "A profile on my path from Guadalajara to Vancouver, building ethics into AI coursework, and what students say about my classes."
+  label: "Profile"
+
+- title: "COVID-19: B.C. schools connecting with parents, learning plan expected soon"
+  outlet: "Vancouver Sun"
+  url: "https://vancouversun.com/news/health/covid-19-b-c-schools-connecting-with-parents-learning-plan-expected-soon/"
+  date: 2020-04-02
+  description: "A story on B.C. families adjusting to the early pandemic school closures, which opens with the daily at-home projects I came up with to keep my daughters learning."
+  label: "Quote"
+
+- title: "B.C.'s immigrants giving voice to their own stories"
+  outlet: "Vancouver Sun"
+  url: "https://vancouversun.com/news/b-c-s-immigrants-giving-voice-to-their-own-stories/"
+  date: 2017-06-24   # print edition date
+  description: "A feature on immigrants sharing their own stories, including my Spanish-language YouTube videos about family life in B.C."
+  label: "Feature"
+
+- title: "Lino Coria, Computer Vision Engineer, Transition Q&A"
+  outlet: "From PhD to Life"
+  url: "https://fromphdtolife.com/2016/12/14/transition-q-lino-coria/"
+  date: 2016-12-14
+  description: "A Q&A about life after the PhD: from professor at ITESO to computer vision engineer, plus advice for PhDs changing careers."
+  label: "Q&A"

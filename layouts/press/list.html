@@ -1,0 +1,43 @@
+{{ define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+</header>
+
+{{- /*
+  Press mentions come from data/press.yaml, so adding one never requires touching HTML.
+  Dates are normalized to YYYY-MM-DD before sorting, so quoted ("2026-11-05") and
+  unquoted (2026-11-05) dates in the YAML sort the same way. Newest first.
+  If the file is missing or has no entries, only the intro above is shown.
+*/}}
+{{- $items := slice }}
+{{- range hugo.Data.press }}
+  {{- $date := "" }}
+  {{- with .date }}{{ $date = (time.AsTime .).Format "2006-01-02" }}{{ end }}
+  {{- $items = $items | append (dict "entry" . "date" $date) }}
+{{- end }}
+
+{{- with $items }}
+<ul class="card-grid press-list">
+  {{- range sort . "date" "desc" }}
+  {{- $p := .entry }}
+  <li>
+    <article class="card press-card">
+      <div class="card-body">
+        {{- with $p.label }}<span class="card-label">{{ . }}</span>{{ end }}
+        <h2><a class="press-link" href="{{ $p.url }}">{{ $p.title }}<span class="visually-hidden"> (external link)</span></a></h2>
+        {{- if or $p.outlet .date }}
+        <p class="press-meta">
+          {{- with $p.outlet }}<span class="press-outlet">{{ . }}</span>{{ end }}
+          {{- if and $p.outlet .date }}<span aria-hidden="true"> · </span>{{ end }}
+          {{- with .date }}<time datetime="{{ . }}">{{ (time.AsTime .).Format "January 2006" }}</time>{{ end }}
+        </p>
+        {{- end }}
+        {{- with $p.description }}<p>{{ . }}</p>{{ end }}
+      </div>
+    </article>
+  </li>
+  {{- end }}
+</ul>
+{{- end }}
+{{ end }}
