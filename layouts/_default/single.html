@@ -24,6 +24,7 @@
   {{- end }}
 
   {{- if eq .Section "blog" }}
+  {{ partial "post-nav.html" . }}
   {{ partial "comments.html" . }}
   {{- end }}
 </article>

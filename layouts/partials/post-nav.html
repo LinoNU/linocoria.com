@@ -1,0 +1,28 @@
+{{- /*
+  Links to the previous (older) and next (newer) blog post, shown below a post.
+  Neighbours are worked out explicitly by date, so the labels are always right.
+*/ -}}
+{{- $posts := (where site.RegularPages "Section" "blog").ByDate }}
+{{- $older := false }}
+{{- $newer := false }}
+{{- range slice ($posts.Next .) ($posts.Prev .) }}
+  {{- with . }}
+    {{- if .Date.After $.Date }}{{ $newer = . }}{{ else }}{{ $older = . }}{{ end }}
+  {{- end }}
+{{- end }}
+{{- if or $older $newer }}
+<nav class="post-nav" aria-label="More posts">
+  {{- with $older }}
+  <a class="post-nav-link post-nav-prev" href="{{ .RelPermalink }}" rel="prev">
+    <span class="post-nav-label"><span aria-hidden="true">← </span>Previous post</span>
+    <span class="post-nav-title">{{ .Title }}</span>
+  </a>
+  {{- end }}
+  {{- with $newer }}
+  <a class="post-nav-link post-nav-next" href="{{ .RelPermalink }}" rel="next">
+    <span class="post-nav-label">Next post<span aria-hidden="true"> →</span></span>
+    <span class="post-nav-title">{{ .Title }}</span>
+  </a>
+  {{- end }}
+</nav>
+{{- end }}

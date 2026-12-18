@@ -169,6 +169,26 @@ img { max-width: 100%; height: auto; }
 .pager { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 2.5rem; }
 .pager-status { color: var(--muted); }
 
+/* Previous / next links at the end of a blog post */
+.post-nav {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem;
+  max-width: var(--measure); margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border);
+}
+.post-nav-link {
+  display: flex; flex-direction: column; gap: 0.25rem;
+  padding: 1rem 1.25rem; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); text-decoration: none;
+}
+.post-nav-link:hover { border-color: var(--accent); }
+.post-nav-link:hover .post-nav-title { color: var(--accent); }
+.post-nav-next { grid-column: 2; text-align: right; }
+.post-nav-label { color: var(--muted); font-size: 0.9rem; }
+.post-nav-title { font-family: var(--font-head); font-weight: 700; font-size: 1.1rem; line-height: 1.3; }
+@media (max-width: 600px) {
+  .post-nav { grid-template-columns: 1fr; }
+  .post-nav-next { grid-column: auto; }
+}
+
 /* ---------- Cards (projects, videos, courses) ---------- */
 .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
 .card {
