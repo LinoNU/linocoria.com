@@ -24,6 +24,19 @@ enableRobotsTXT = true
     instagram = "https://www.instagram.com/lino.coria/"
     threads = "https://www.threads.com/@lino.coria"
 
+  # About you, for search engines. Rendered as structured data (schema.org JSON-LD)
+  # on the home and About pages; visitors don't see it. Every non-empty link in
+  # [params.social] above, plus the profiles listed here, tells search engines
+  # that these accounts belong to the same person as this site.
+  [params.person]
+    jobTitle = "Teaching Professor"
+    worksFor = "Northeastern University"
+    department = "Khoury College of Computer Sciences"
+    workLocation = "Vancouver, British Columbia, Canada"
+    alumniOf = ["University of British Columbia", "McMaster University", "Instituto Tecnológico de Morelia"]
+    knowsAbout = ["Computer vision", "Artificial intelligence", "Image processing", "Computing education"]
+    profiles = ["https://scholar.google.ca/citations?user=UYvHwn8AAAAJ"]
+
   # Blog comments via giscus (https://giscus.app). Fill in the values giscus
   # generates for your repository, then set enabled = true.
   # Keys are lowercase on purpose: Hugo lowercases parameter keys.

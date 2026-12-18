@@ -1,0 +1,112 @@
+{{- /*
+  Search and sharing metadata: Open Graph and Twitter/X preview tags, plus
+  schema.org structured data (JSON-LD). Expects the page as context and a
+  "desc" (the page description) and "title" via the dict built in head.html.
+*/ -}}
+{{- $p := .page }}
+{{- $person := site.Params.person }}
+{{- $home := site.Home.Permalink }}
+{{- $personID := printf "%s#person" $home }}
+
+{{- /* ---------- Preview image ----------
+  Comics use their strip; blog posts use the first image in the post;
+  everything else falls back to the headshot. */}}
+{{- $image := "" }}
+{{- $imageAlt := "" }}
+{{- $large := false }}
+{{- with $p.Resources.GetMatch "strip*" }}
+  {{- /* Not every social network shows WebP or SVG previews, so give them a JPEG copy.
+       SVG can't be converted; those strips fall back to the headshot. */}}
+  {{- if eq .MediaType.SubType "svg" }}{{ else }}
+    {{- $img := . }}
+    {{- if ne .MediaType.SubType "jpeg" }}{{ $img = .Process "jpg q85" }}{{ end }}
+    {{- $image = $img.Permalink }}{{ $imageAlt = $p.Params.alt | default $p.Title }}{{ $large = true }}
+  {{- end }}
+{{- end }}
+{{- if and (not $image) (eq $p.Section "blog") $p.IsPage }}
+  {{- with index (findRESubmatch `!\[([^\]]*)\]\(([^)\s]+)` $p.RawContent 1) 0 }}
+    {{- $src := index . 2 }}
+    {{- if hasPrefix $src "http" }}{{ $image = $src }}{{ else }}{{ $image = strings.TrimPrefix "/" $src | absURL }}{{ end }}
+    {{- $imageAlt = index . 1 }}{{ $large = true }}
+  {{- end }}
+{{- end }}
+{{- $headshot := "" }}
+{{- if fileExists "static/images/headshot.jpg" }}{{ $headshot = "images/headshot.jpg" | absURL }}{{ end }}
+{{- if and (not $image) $headshot }}
+  {{- $image = $headshot }}{{ $imageAlt = printf "Portrait of %s" site.Params.author }}
+{{- end }}
+
+{{- /* ---------- Open Graph (LinkedIn, Facebook, WhatsApp, Slack, …) ---------- */}}
+<meta property="og:site_name" content="{{ site.Title }}">
+{{- /* Open Graph wants language_REGION, e.g. en_CA. */}}
+{{- $locale := split (site.Language.Locale | default "en") "-" }}
+{{- $ogLocale := index $locale 0 }}
+{{- if gt (len $locale) 1 }}{{ $ogLocale = printf "%s_%s" (index $locale 0) (upper (index $locale 1)) }}{{ end }}
+{{- $isPost := and $p.IsPage (in (slice "blog" "comics") $p.Section) }}
+<meta property="og:locale" content="{{ $ogLocale }}">
+<meta property="og:title" content="{{ .title }}">
+<meta property="og:description" content="{{ .desc }}">
+<meta property="og:url" content="{{ $p.Permalink }}">
+<meta property="og:type" content="{{ cond $isPost "article" (cond (eq $p.RelPermalink "/about/") "profile" "website") }}">
+{{- with $image }}
+<meta property="og:image" content="{{ . }}">
+<meta property="og:image:alt" content="{{ $imageAlt | plainify | truncate 300 }}">
+{{- end }}
+{{- if and $p.IsPage (eq $p.Section "blog") }}
+<meta property="article:published_time" content="{{ $p.Date.Format "2006-01-02T15:04:05-07:00" }}">
+<meta property="article:modified_time" content="{{ $p.Lastmod.Format "2006-01-02T15:04:05-07:00" }}">
+<meta property="article:author" content="{{ site.Params.author }}">
+{{- range $p.Params.tags }}
+<meta property="article:tag" content="{{ . }}">
+{{- end }}
+{{- end }}
+
+{{- /* ---------- Twitter / X ---------- */}}
+<meta name="twitter:card" content="{{ cond $large "summary_large_image" "summary" }}">
+<meta name="twitter:title" content="{{ .title }}">
+<meta name="twitter:description" content="{{ .desc }}">
+{{- with $image }}
+<meta name="twitter:image" content="{{ . }}">
+<meta name="twitter:image:alt" content="{{ $imageAlt | plainify | truncate 300 }}">
+{{- end }}
+
+{{- /* ---------- Structured data (schema.org) ---------- */}}
+{{- $sameAs := slice }}
+{{- range $k, $v := site.Params.social }}{{ with $v }}{{ $sameAs = $sameAs | append . }}{{ end }}{{ end }}
+{{- with $person.profiles }}{{ range . }}{{ $sameAs = $sameAs | append . }}{{ end }}{{ end }}
+{{- $sameAs = sort ($sameAs | uniq) }}
+
+{{- $personNode := dict "@type" "Person" "@id" $personID "name" site.Params.author "url" $home }}
+{{- with $person }}
+  {{- with .jobtitle }}{{ $personNode = merge $personNode (dict "jobTitle" .) }}{{ end }}
+  {{- with .worksfor }}
+    {{- $org := dict "@type" "CollegeOrUniversity" "name" . }}
+    {{- with $person.department }}{{ $org = merge $org (dict "department" (dict "@type" "Organization" "name" .)) }}{{ end }}
+    {{- $personNode = merge $personNode (dict "worksFor" $org) }}
+  {{- end }}
+  {{- with .worklocation }}{{ $personNode = merge $personNode (dict "workLocation" (dict "@type" "Place" "name" .)) }}{{ end }}
+  {{- with .alumniof }}
+    {{- $schools := slice }}{{ range . }}{{ $schools = $schools | append (dict "@type" "CollegeOrUniversity" "name" .) }}{{ end }}
+    {{- $personNode = merge $personNode (dict "alumniOf" $schools) }}
+  {{- end }}
+  {{- with .knowsabout }}{{ $personNode = merge $personNode (dict "knowsAbout" .) }}{{ end }}
+{{- end }}
+{{- with $headshot }}{{ $personNode = merge $personNode (dict "image" .) }}{{ end }}
+{{- with $sameAs }}{{ $personNode = merge $personNode (dict "sameAs" .) }}{{ end }}
+
+{{- $ld := false }}
+{{- if $p.IsHome }}
+  {{- $site := dict "@type" "WebSite" "@id" (printf "%s#website" $home) "name" site.Title "url" $home "description" .desc "inLanguage" (site.Language.Locale | default "en") "publisher" (dict "@id" $personID) }}
+  {{- $ld = dict "@context" "https://schema.org" "@graph" (slice $site $personNode) }}
+{{- else if eq $p.RelPermalink "/about/" }}
+  {{- $page := dict "@type" "ProfilePage" "@id" $p.Permalink "url" $p.Permalink "name" .title "mainEntity" (dict "@id" $personID) }}
+  {{- $ld = dict "@context" "https://schema.org" "@graph" (slice $page $personNode) }}
+{{- else if and $p.IsPage (eq $p.Section "blog") }}
+  {{- $post := dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" $p.Title "description" .desc "url" $p.Permalink "mainEntityOfPage" $p.Permalink "datePublished" ($p.Date.Format "2006-01-02T15:04:05-07:00") "dateModified" ($p.Lastmod.Format "2006-01-02T15:04:05-07:00") "inLanguage" (site.Language.Locale | default "en") "author" (dict "@type" "Person" "@id" $personID "name" site.Params.author "url" $home) }}
+  {{- with $image }}{{ $post = merge $post (dict "image" .) }}{{ end }}
+  {{- with $p.Params.tags }}{{ $post = merge $post (dict "keywords" (delimit . ", ")) }}{{ end }}
+  {{- $ld = $post }}
+{{- end }}
+{{- with $ld }}
+<script type="application/ld+json">{{ . | jsonify | safeJS }}</script>
+{{- end }}
